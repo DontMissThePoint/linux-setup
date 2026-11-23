@@ -4,11 +4,10 @@ endpoints:
   custom:
     - name: "Deepseek"
       apiKey: "${DEEPSEEK_API_KEY}"
-      baseURL: "https://api.deepseek.com/v4.1"
+      baseURL: "https://api.deepseek.com/v1"
       models:
-        default:
-          [
-            "deepseek-flash",
+        default: [
+            # "deepseek-flash",
             "deepseek-chat",
             "deepseek-coder",
             "deepseek-reasoner",

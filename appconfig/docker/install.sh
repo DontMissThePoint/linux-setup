@@ -126,10 +126,8 @@ while true; do
         # v4l2-ctl --list-devices    # or you may `ls /dev/video*`
         # scrcpy --video-source=camera --no-audio --camera-facing=front --v4l2-sink=/dev/video0
 
-        # volumes
-        sudo mkdir -p /home/docker
-
         # kernel
+        sudo mkdir -p /home/docker
         sudo cp -f "$APP_PATH/redroid.conf" /etc/modules-load.d/
         sudo cp -f "$APP_PATH/daemon.json" /etc/docker/
 

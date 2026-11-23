@@ -8,7 +8,7 @@ xrandr --dpi 141
 # b off: Turns off the bell
 # r rate: Set the keyboard auto repeat rate and delay
 # set keyboard repeat rate
-xset dpms 0 0 0 b off r rate 320 60
+xset dpms 0 0 0 b off r rate 280 60
 
 # screensaver off
 xset s 0
@@ -101,5 +101,5 @@ xlayoutdisplay &
 # cloud
 nextcloud &
 
-# Start i3wm
+# i3wm
 exec i3

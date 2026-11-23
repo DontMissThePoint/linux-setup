@@ -50,7 +50,7 @@ while true; do
         pv "$APP_PATH"/visidatarc >~/.visidatarc
 
         # grid
-        sudo apt purge libreoffice* -qy
+        sudo apt remove --purge libreoffice* -qy ||
         sudo apt install -y zathura mupdf mupdf-tools faketime xsltproc htmldoc pandoc pdf-presenter-console
 
         toilet Installing jq -t --filter metal -f smmono12

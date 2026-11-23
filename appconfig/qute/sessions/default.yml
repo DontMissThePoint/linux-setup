@@ -1,22 +1,22 @@
 windows:
 - active: true
   geometry: !!binary |
-    AdnQywADAAAAAAAAAAAAAAAABSQAAALkAAAClAAAACQAAAUYAAACwAAAAAAABAAABSUAAAAAAAAA
+    AdnQywADAAAAAAAAAAAAAAAABSQAAALkAAAAAAAAABgAAAUkAAACzAAAAAAABAAABSUAAAAAAAAA
     AAAABSQAAALk
   tabs:
   - history:
     - active: true
-      last_visited: '2026-11-18T21:06:08'
+      last_visited: '2026-11-21T23:33:10'
       pinned: false
       scroll-pos:
         x: 0
         y: 0
       title: AdGuard Home
-      url: http://127.0.0.1/#
+      url: http://127.0.0.1/#/dashboard
       zoom: 0.8
   - history:
     - active: true
-      last_visited: '2026-11-18T21:06:08'
+      last_visited: '2026-11-21T23:33:10'
       pinned: false
       scroll-pos:
         x: 0
@@ -24,11 +24,10 @@ windows:
       title: billions | Syncthing
       url: http://localhost:8384/
       zoom: 0.8
-  - history: []
   - active: true
     history:
     - active: true
-      last_visited: '2026-11-18T21:06:08'
+      last_visited: '2026-11-21T23:33:10'
       pinned: false
       scroll-pos:
         x: 0
@@ -38,7 +37,7 @@ windows:
       zoom: 0.8
   - history:
     - active: true
-      last_visited: '2026-11-18T21:06:08'
+      last_visited: '2026-11-21T23:33:10'
       pinned: false
       scroll-pos:
         x: 0

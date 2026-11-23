@@ -366,9 +366,6 @@ let g:ale_fixers = {
 \}
 let g:ale_fix_on_save = 0
 
-" vimscript + json schema completion
-autocmd FileType vim setlocal omnifunc=syntaxcomplete#Complete
-
 let g:ycm_language_server = [
 \   {
 \     'name': 'json',

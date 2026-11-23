@@ -7,7 +7,7 @@ trap 'echo "$0: \"${last_command}\" command failed with exit code $?"' ERR
 
 # get the path to this script
 APP_PATH=$(dirname "$0")
-APP_PATH=$( (cd "$APP_PATH" && pwd))
+APP_PATH=$( (cd "$APP_PATH" && pwd) )
 
 unattended=0
 for param in "$@"; do
@@ -105,6 +105,11 @@ while true; do
         sudo apt install -y earlyoom libkeyutils-dev
         sudo cp -f "$APP_PATH"/earlyoom /etc/default/earlyoom
         sudo systemctl restart earlyoom
+        sudo apt remove --purge -y baobab gnome-system-monitor
+
+        # superlight
+        sudo apt remove 'superlight*' ||
+        mint-build -i -t -g https://github.com/xapp-project/superlight.git
 
         # startup
         sudo mkdir -p /etc/X11/xinit/xinitrc.d

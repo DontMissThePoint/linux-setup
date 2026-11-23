@@ -82,6 +82,7 @@ while true; do
         echo "Loading ..."
         cd ~/.local/share/qutebrowser/greasemonkey
         xargs -n1 curl -LO <"$APP_PATH"/js.greasyforks
+        pv "$APP_PATH/tosorted-polyfill.user.js" >~/.local/share/qutebrowser/greasemonkey/tosorted-polyfill.user.js
 
         # QT
         num=$(grep -ow "QT_QPA_PLATFORMTHEME=qt5ct" /etc/environment | wc -l)
@@ -127,15 +128,15 @@ while true; do
         codex mcp add mailcraft mailcraft-cli mcp
         # codex mcp add whatsapp whatsmeow-mcp
 
-        toilet Installing librechat -t --filter metal -f smmono12
-
         # ai
+        cd ~/VirtualMachines
         if [ ! -e "$HOME"/VirtualMachines/Libre-Chat ]; then
 
-            git clone https://github.com/LibreChat-AI/LibreChat "$HOME"/VirtualMachines/Libre-Chat
+            git clone https://github.com/LibreChat-AI/LibreChat &&
+            mv ~/VirtualMachines/LibreChat ~/VirtualMachines/Libre-Chat
         fi
         # http://localhost:3080
-        cd ~/VirtualMachines/Libre-Chat
+        cd Libre-Chat
 
         echo -e "Adding API keys.."
 
@@ -151,6 +152,7 @@ while true; do
         sed -i "s/^\(JWT_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
         sed -i "s/^\(JWT_REFRESH_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
 
+        # image
         # docker images -a | grep "librechat" | awk '{print $3}' | xargs docker rmi
         # git pull
         # docker compose pull
