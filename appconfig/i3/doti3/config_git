@@ -1608,6 +1608,9 @@ exec_always --no-startup-id batterynotif
 # newsbeuter
 exec --no-startup-id "newsboat -r -q"
 
+# wacli
+exec --no-startup-id "wacli sync --follow --max-messages 250000 --max-db-size 2GB"
+
 # #}
 
 # #{ window-specific settings

@@ -69,4 +69,4 @@ windows:
       panes:
         - ledger web -r ~/Public/Journal/profit-1st/ledger/reports.ini & curl rate.sx/btc; forx btc usd ; forx btc ugx
         - rfkill block bluetooth &;  win11
-        - cd $GIT_PATH/linux-setup ; wacli sync --follow --max-messages 250000 --max-db-size 2GB &>/dev/null ; pomo
+        - cd $GIT_PATH/linux-setup ; pomo
