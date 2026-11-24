@@ -47,7 +47,7 @@ options.disp_pending         =  '{PENDING}'          # string to display in pend
 options.disp_date_fmt        =  '%m/%d/%Y'           # default fmtstr to strftime for date values
 options.disp_status_fmt      =  '({sheet.cursorRowIndex},{sheet.cursorColIndex}) {sheet.name}'         # Add current position to status bar
 
-options.disp_menu            =  True                 # menu Ctrl+H, zCtrtl+H, gCtrl+H
+options.disp_menu            =  False                 # menu Ctrl+H, zCtrtl+H, gCtrl+H
 options.scroll_incr          =  -3                   # steps to scroll
 options.disp_scroll_context  =  5                    # lines to scroll
 options.numeric_binning      =  True

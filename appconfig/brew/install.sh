@@ -51,7 +51,7 @@ while true; do
 
         # packages
         . ~/.bashrc && /home/linuxbrew/.linuxbrew/bin/brew upgrade
-        /home/linuxbrew/.linuxbrew/bin/brew install lzip topgrade zoxide grc vivid fzf pipx \
+        /home/linuxbrew/.linuxbrew/bin/brew install lzip topgrade zoxide grc vivid fzf pipx aoe \
             oxker bat ripgrep universal-ctags miller countdown btop csvkit stylelint fx check-jsonschema \
             ag fd dust zig aria2 glow restic croc newsboat gallery-dl \
             rg viddy detox eza delta poetry npm nvm tailspin \

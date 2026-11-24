@@ -104,7 +104,7 @@ while true; do
         npm config set prefix ~/.local
         # npm config delete prefix
 
-        npm install --loglevel=error -g @openai/codex gridbash \
+        npm install --loglevel=error -g @openai/codex \
             @mozilla/readability terminal-image-cli qutejs libgen-downloader
 
         # pip install --break-system-packages -U llama-cloud-services dotenv halo forx
@@ -157,10 +157,6 @@ while true; do
         # git pull
         # docker compose pull
         # docker compose up -d --remove-orphans
-
-        # config
-        mkdir -p ~/.config/gridbash
-        pv "$APP_PATH/config.toml" >~/.config/gridbash/config.toml
 
         break
     elif [[ $response =~ ^(n|N)=$ ]]; then
