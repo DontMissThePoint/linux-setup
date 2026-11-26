@@ -100,11 +100,11 @@ while true; do
         # modules
         npm config set strict-ssl=false
 
-        toilet Installing codex -t --filter metal -f smmono12
+        toilet Installing models -t --filter metal -f smmono12
         npm config set prefix ~/.local
         # npm config delete prefix
 
-        npm install --loglevel=error -g @openai/codex \
+        npm install --loglevel=error -g @openai/codex @opencode/cli@latest @google/gemini-cli@latest \
             @mozilla/readability terminal-image-cli qutejs libgen-downloader
 
         # pip install --break-system-packages -U llama-cloud-services dotenv halo forx

@@ -18,10 +18,10 @@ endpoints:
       modelDisplayLabel: "Deepseek"
     - name: "OpenRouter"
       apiKey: "${OPENROUTER_API_KEY}"
-      baseURL: "https://openrouter.ai"
+      baseURL: "https://openrouter.ai/api/v1"
       models:
-        default: ["deepseek/deepseek-r1:free", "deepseek/deepseek-chat:free"]
-        fetch: false
+        default: ["deepseek-v4.1-flash:free", "deepseek/deepseek-chat:free"]
+        fetch: true
       titleConvo: true
       titleModel: "current_model"
-      modelDisplayLabel: "DeepSeek Free"
+      modelDisplayLabel: "OpenRouter"
