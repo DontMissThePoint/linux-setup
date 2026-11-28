@@ -1,12 +1,12 @@
 windows:
 - active: true
   geometry: !!binary |
-    AdnQywADAAAAAAAAAAAAAAAABcgAAANAAAAAAAAAABgAAAUkAAACzAAAAAAABAAABckAAAAAAAAA
-    AAAABcgAAANA
+    AdnQywADAAAAAAAAAAAAAAAABSQAAALkAAAAAAAAABgAAAUkAAACzAAAAAAABAAABSUAAAAAAAAA
+    AAAABSQAAALk
   tabs:
   - history:
     - active: true
-      last_visited: '2026-11-26T11:18:39'
+      last_visited: '2026-11-28T21:08:35'
       pinned: false
       scroll-pos:
         x: 0
@@ -16,7 +16,7 @@ windows:
       zoom: 0.8
   - history:
     - active: true
-      last_visited: '2026-11-26T11:18:39'
+      last_visited: '2026-11-28T21:08:34'
       pinned: false
       scroll-pos:
         x: 0
@@ -27,7 +27,7 @@ windows:
   - active: true
     history:
     - active: true
-      last_visited: '2026-11-26T11:18:40'
+      last_visited: '2026-11-28T21:08:36'
       pinned: false
       scroll-pos:
         x: 0
@@ -35,28 +35,3 @@ windows:
       title: WhatsApp · WhatsApp MCP
       url: http://127.0.0.1:47821/whatsapp
       zoom: 0.8
-  - history:
-    - active: true
-      last_visited: '2026-11-26T11:18:39'
-      pinned: false
-      scroll-pos:
-        x: 0
-        y: 0
-      title: Drawnix - 开源白板工具
-      url: http://localhost:8080/
-      zoom: 0.8
-  - history:
-    - last_visited: '2026-11-26T11:18:40'
-      pinned: false
-      title: LibreChat
-      url: http://localhost:3080/c/02cf67f8-664c-5c7e-8b63-ea3fdcc10c68
-    - active: true
-      last_visited: '2026-11-26T11:18:40'
-      pinned: false
-      scroll-pos:
-        x: 0
-        y: 0
-      title: LibreChat
-      url: http://localhost:3080/login?redirect_to=%2Fc%2F02cf67f8-664c-5c7e-8b63-ea3fdcc10c68
-      zoom: 0.8
-  - history: []

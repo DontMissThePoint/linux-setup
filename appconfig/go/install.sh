@@ -64,6 +64,10 @@ while true; do
         curl -fsSL https://raw.githubusercontent.com/BrOrlandi/whatsapp-mcp-local/main/install.sh | bash
         # systemctl --user stop whatsapp-mcp.service
 
+        # accounts
+        # wacli auth
+        # wacli accounts add GAME
+
         # config
         mkdir -p ~/.config/pomo ~/.irssi/scripts/autorun
         cp "$APP_PATH"/themes/*.theme ~/.irssi/

@@ -46,10 +46,10 @@ if [ -d "$HOME/.cargo/bin" ]; then
     export PATH=$RUSTPATH/bin:$PATH
 fi
 
-# llm
-if [ -f ~/Public/Journal/llm_mcp.json ]; then
-    eval "$(jq -r 'to_entries[] | "export \(.key)=\(.value | @sh)"' ~/Public/Journal/llm_mcp.json)"
-fi
+# # llm
+# if [ -f ~/Public/Journal/llm_mcp.json ]; then
+#     eval "$(jq -r 'to_entries[] | "export \(.key)=\(.value | @sh)"' ~/Public/Journal/llm_mcp.json)"
+# fi
 
 # HOMEBREW
 export HOMEBREW_NO_EMOJI=1
@@ -87,6 +87,7 @@ alias rcp="rsync -ahP"
 alias jql="fx"
 
 alias mvi="mpv --config-dir=$HOME/.config/mvi"
+alias wa="$GIT_PATH/linux-setup/scripts/wa-send.sh"
 alias newsboat="$GIT_PATH/linux-setup/scripts/newsboat.sh"
 alias ncmp="$GIT_PATH/linux-setup/scripts/ncmpcpp.sh"
 alias sql="$GIT_PATH/linux-setup/scripts/adventure-works_db.sh"
@@ -162,22 +163,6 @@ remove_duplicates_from_path() {
     done
     IFS=$OLD_IFS
     PATH=$NEWPATH
-}
-
-# #}
-
-# #{ cd_media
-
-cd_media() {
-
-    cd /media/"$USER"
-    walk --preview --with-border
-}
-
-# #{ walk
-
-kl() {
-    cd "$(walk --preview "$@")"
 }
 
 # #}

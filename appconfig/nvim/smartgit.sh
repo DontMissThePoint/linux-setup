@@ -3,12 +3,12 @@
 # get the path to this script
 APP_PATH=$(dirname "$0")
 APP_PATH=$( (cd "$APP_PATH" && pwd) )
-SMART_VERSION=20.2
-CONFIG="$HOME/.config/smartgit/$SMART_VERSION"
+# SMART_VERSION=20.2
+# CONFIG="$HOME/.config/smartgit/$SMART_VERSION"
 
 # syntevo
 cd /tmp
-wget -c https://download.smartgit.dev/smartgit/smartgit-26_1_057-linux_amd64.deb ||
+wget -c https://download.smartgit.dev/smartgit/smartgit-26_2_025-rc-linux_amd64.deb ||
 wget -c https://www.syntevo.com/downloads/smartgit/archive/smartgit-20_2_6.deb
 
 toilet Setting up smartgit -t -f future
@@ -21,13 +21,13 @@ rm -fr ~/.config/smartgit
 # user
 validate_email() {
     local email="$1"
-    # regex for email validation
+    # email
     [[ "$email" =~ ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$ ]]
 }
 
-# Prompt
+# prompt
 while true; do
-    # Use printf for the prompt to avoid "no coprocess" errors in Zsh/Ksh
+
     printf "Enter your github email: "
     read -r user_email
 

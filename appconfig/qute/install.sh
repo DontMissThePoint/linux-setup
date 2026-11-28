@@ -100,7 +100,7 @@ while true; do
         # modules
         npm config set strict-ssl=false
 
-        toilet Installing models -t --filter metal -f smmono12
+        toilet Installing opencode -t --filter metal -f smmono12
         npm config set prefix ~/.local
         # npm config delete prefix
 
@@ -152,7 +152,7 @@ while true; do
         sed -i "s/^\(JWT_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
         sed -i "s/^\(JWT_REFRESH_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
 
-        # image
+        # upgrade
         # docker images -a | grep "librechat" | awk '{print $3}' | xargs docker rmi
         # git pull
         # docker compose pull
