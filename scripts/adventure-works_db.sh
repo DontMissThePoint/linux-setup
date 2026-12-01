@@ -36,7 +36,6 @@ while [ "$ATTEMPT" -le "$MAX_ATTEMPTS" ]; do
         -P "$PASSWORD" \
         -C \
         -Q "SELECT 1" &>/dev/null; then
-        echo "=== SQL Server is up and ready! ==="
         break
     fi
 
@@ -51,7 +50,12 @@ if [ "$ATTEMPT" -gt "$MAX_ATTEMPTS" ]; then
     exit 1
 fi
 
-sqlit connections add mssql --name "ad-works" \
-    --server "localhost" --username "sa" \
-    --password "$PASSWORD" || \
-    sqlit
+# status
+[ "$TMUX" = "" ] || tmux set status off
+
+# cursor
+devour sqlit && printf '\033Ptmux;\033[2 q\033\033]12;%s\007\033\\' "#5A56E0"
+
+# connect
+# sqlit connections add sqlite --name "WhatsAppChat" --file-path "~/.local/state/wacli/GAME/session.db"
+# sqlit query -c "MyConnection" -q "SELECT * FROM Users" --format json

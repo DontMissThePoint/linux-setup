@@ -1,22 +1,22 @@
 windows:
 - active: true
   geometry: !!binary |
-    AdnQywADAAAAAAAAAAAAAAAABSQAAALkAAAClAAAACQAAAUYAAACwAAAAAAABAAABSUAAAAAAAAA
-    AAAABSQAAALk
+    AdnQywADAAAAAAAAAAAAAAAABcgAAANAAAAAAAAAABgAAAUkAAACzAAAAAAABAAABckAAAAAAAAA
+    AAAABcgAAANA
   tabs:
   - history:
     - active: true
-      last_visited: '2026-11-17T18:54:33'
+      last_visited: '2026-12-01T15:01:04'
       pinned: false
       scroll-pos:
         x: 0
         y: 0
       title: AdGuard Home
-      url: http://127.0.0.1/#
+      url: http://127.0.0.1/#/dashboard
       zoom: 0.8
   - history:
     - active: true
-      last_visited: '2026-11-17T18:54:33'
+      last_visited: '2026-12-01T15:01:04'
       pinned: false
       scroll-pos:
         x: 0
@@ -24,20 +24,10 @@ windows:
       title: billions | Syncthing
       url: http://localhost:8384/
       zoom: 0.8
-  - history:
-    - active: true
-      last_visited: '2026-11-17T18:54:45'
-      pinned: false
-      scroll-pos:
-        x: 0
-        y: 0
-      title: 'Crafting Apps: open-source creative tools - ArtCraft'
-      url: https://getartcraft.com/apps
-      zoom: 0.8
   - active: true
     history:
     - active: true
-      last_visited: '2026-11-17T18:54:34'
+      last_visited: '2026-12-01T15:01:04'
       pinned: false
       scroll-pos:
         x: 0
@@ -47,11 +37,21 @@ windows:
       zoom: 0.8
   - history:
     - active: true
-      last_visited: '2026-11-17T18:54:33'
+      last_visited: '2026-12-01T15:01:04'
       pinned: false
       scroll-pos:
         x: 0
         y: 0
       title: Drawnix - 开源白板工具
-      url: http://localhost:8080/
+      url: http://localhost:6080/
+      zoom: 0.8
+  - history:
+    - active: true
+      last_visited: '2026-12-01T15:01:05'
+      pinned: false
+      scroll-pos:
+        x: 0
+        y: 0
+      title: WhatsApp · WhatsApp MCP
+      url: http://127.0.0.1:47821/whatsapp
       zoom: 0.8

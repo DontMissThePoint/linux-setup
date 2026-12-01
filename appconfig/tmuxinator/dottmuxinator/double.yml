@@ -61,7 +61,7 @@ windows:
       layout: b0ff,147x41,0,0,1
       # layout: b0ff,147x41,0,0,2
       panes:
-        - gridbash 1x3
+        - aoe
         # - exec bash --init-file <(echo "nvim")
         # - topbar 'journalctl -f | tspin -f' & ; nvim && fg
   - logs:

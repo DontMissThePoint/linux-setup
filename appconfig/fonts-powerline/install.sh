@@ -81,13 +81,15 @@ while true; do
         gsettings set org.cinnamon.desktop.interface gtk-theme 'Mint-Y-Dark'
         gsettings set org.cinnamon.desktop.interface icon-theme 'Mint-Y-Dark'
 
-        gsettings set org.cinnamon.desktop.interface font-name 'Ubuntu Regular 9'
+        gsettings set org.cinnamon.desktop.interface font-name 'Ubuntu Regular 8'
 
         # cursor
         gsettings set org.cinnamon.desktop.interface cursor-size 24
+        gsettings set org.cinnamon.desktop.interface enable-animations true
+
+        # scale
         gsettings set org.cinnamon.desktop.interface scaling-factor 1
         gsettings set org.cinnamon.desktop.interface text-scaling-factor 1
-        gsettings set org.cinnamon.desktop.interface enable-animations true
 
         # cache
         xdg-desktop-menu forceupdate

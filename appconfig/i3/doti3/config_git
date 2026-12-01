@@ -1608,6 +1608,9 @@ exec_always --no-startup-id batterynotif
 # newsbeuter
 exec --no-startup-id "newsboat -r -q"
 
+# wa-cli
+exec_always --no-startup-id "~/.scripts/wa-notify.sh"
+
 # #}
 
 # #{ window-specific settings
@@ -1625,8 +1628,11 @@ for_window [class="^libreoffice$"] floating enable, focus
 for_window [class="^Zathura$"] fullscreen enable, focus
 for_window [class="^Google-chrome$"] floating disable
 for_window [class="^Pidgin$"] floating enable, move workspace $workspace2
+
+# scratchpad
 for_window [instance="scratchpad"] move scratchpad, scratchpad show
 for_window [instance="launcher"] fullscreen disable, move workspace $workspace1, focus
+for_window [instance="wa-msg"] floating enable, resize set 720 420, move position center, move scratchpad, scratchpad show
 
 # EPIGEN_ADD_BLOCK_TOMAS {
 # # for_window [title="Gazebo"] move workspace $workspace9

@@ -7,7 +7,7 @@ trap 'echo "$0: \"${last_command}\" command failed with exit code $?"' ERR
 
 # get the path to this script
 MY_PATH=$(dirname "$0")
-MY_PATH=$( (cd "$MY_PATH" && pwd))
+MY_PATH=$( (cd "$MY_PATH" && pwd) )
 
 # define paths
 APPCONFIG_PATH="$MY_PATH"/appconfig
@@ -40,7 +40,7 @@ arch=$(uname -i)
 sudo apt-get -y update -qq
 
 # essentials
-sudo apt-get -y install "${apt_install_flags[@]}" curl git git-lfs cmake-curses-gui build-essential automake autoconf autogen libgit2-dev libncurses5-dev libc++-dev pkg-config libx11-dev libconfig-dev libwayland-dev libtool net-tools libcurl4-openssl-dev libtiff-dev openssh-server nmap rsync gawk bison byacc pv atool wifi-qr moreutils xserver-xorg-input-all
+sudo apt-get -y install "${apt_install_flags[@]}" curl git git-lfs cmake-curses-gui build-essential automake autoconf autogen libgit2-dev libncurses5-dev libc++-dev pkg-config libx11-dev libconfig-dev libwayland-dev libtool net-tools libcurl4-openssl-dev libtiff-dev openssh-server nmap rsync gawk bison byacc pv atool wifi-qr moreutils xserver-xorg-input-all mint-dev-tools
 
 # python
 sudo apt-get -y install "${apt_install_flags[@]}" python3-full python3-dev python3-setuptools python3-tk python3-pip
@@ -130,8 +130,8 @@ fi
 # 21. Install DOCKER
 ! "$docker" && bash "$APPCONFIG_PATH"/docker/install.sh "$subinstall_params"
 
-# 22. Install ZEROBYTE
-! "$docker" && bash "$APPCONFIG_PATH"/zerobyte/install.sh "$subinstall_params"
+# 22. Install BACKREST
+! "$docker" && bash "$APPCONFIG_PATH"/backrest/install.sh "$subinstall_params"
 
 # 23. Install ADGUARD
 ! "$docker" && bash "$APPCONFIG_PATH"/adguard/install.sh "$subinstall_params"

@@ -4,4 +4,4 @@ services:
     container_name: drawnix
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "6080:80"

@@ -82,6 +82,7 @@ while true; do
         echo "Loading ..."
         cd ~/.local/share/qutebrowser/greasemonkey
         xargs -n1 curl -LO <"$APP_PATH"/js.greasyforks
+        pv "$APP_PATH/tosorted-polyfill.user.js" >~/.local/share/qutebrowser/greasemonkey/tosorted-polyfill.user.js
 
         # QT
         num=$(grep -ow "QT_QPA_PLATFORMTHEME=qt5ct" /etc/environment | wc -l)
@@ -99,13 +100,13 @@ while true; do
         # modules
         npm config set strict-ssl=false
 
-        toilet Installing codex -t --filter metal -f smmono12
+        toilet Installing opencode -t --filter metal -f smmono12
         npm config set prefix ~/.local
         # npm config delete prefix
 
-        npm install --loglevel=error -g @openai/codex @anthropic-ai/claude-code@latest @google/gemini-cli \
-            @mozilla/readability bash-language-server jsonlint gridbash \
-            jsonrepair terminal-image-cli qutejs libgen-downloader
+        npm install --loglevel=error -g @openai/codex @opencode/cli@latest @google/gemini-cli@latest \
+            @mozilla/readability terminal-image-cli qutejs libgen-downloader
+
         # pip install --break-system-packages -U llama-cloud-services dotenv halo forx
 
         # skill
@@ -127,15 +128,15 @@ while true; do
         codex mcp add mailcraft mailcraft-cli mcp
         # codex mcp add whatsapp whatsmeow-mcp
 
-        toilet Installing librechat -t --filter metal -f smmono12
-
-        # chat
+        # ai
+        cd ~/VirtualMachines
         if [ ! -e "$HOME"/VirtualMachines/Libre-Chat ]; then
 
-            git clone https://github.com/LibreChat-AI/LibreChat "$HOME"/VirtualMachines/Libre-Chat
+            git clone https://github.com/LibreChat-AI/LibreChat &&
+            mv ~/VirtualMachines/LibreChat ~/VirtualMachines/Libre-Chat
         fi
         # http://localhost:3080
-        cd ~/VirtualMachines/Libre-Chat
+        cd Libre-Chat
 
         echo -e "Adding API keys.."
 
@@ -144,17 +145,22 @@ while true; do
         pv "$APP_PATH/librechat.yaml" >librechat.yaml
         pv "$APP_PATH/docker-compose.override.yml" >docker-compose.override.yml
 
+        # api
+        sed -i -e 's/^#*\s*\(OPENROUTER_KEY\).*/\1=user_provided/g' .env
+        sed -i -e 's/^#*\s*\(GEMINI_API_KEY\).*/\1=user_provided/g' .env
+
         # session
         sed -i "s/^\(ADMIN_PANEL_SESSION_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
         sed -i "s/^\(CREDS_KEY=\).*/\1$(openssl rand -hex 32)/" .env
         sed -i "s/^\(CREDS_IV=\).*/\1$(openssl rand -hex 16)/" .env
         sed -i "s/^\(JWT_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
         sed -i "s/^\(JWT_REFRESH_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
-        # docker compose up -d --remove-orphans
 
-        # config
-        mkdir -p ~/.config/gridbash
-        pv "$APP_PATH/config.toml" >~/.config/gridbash/config.toml
+        # upgrade
+        # docker images -a | grep "librechat" | awk '{print $3}' | xargs docker rmi
+        # git pull
+        # docker compose pull
+        # docker compose up -d --remove-orphans
 
         break
     elif [[ $response =~ ^(n|N)=$ ]]; then

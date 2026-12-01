@@ -28,7 +28,7 @@
 
     # Defines width in pixels
     # Set to 0 to disable
-    frame_width = 2
+    frame_width = 1
     frame_color = "#333333"
     separator_color = frame
 
@@ -80,7 +80,7 @@
     force_xinerama = false
 
     ### mouse
-    mouse_left_click = close_current
+    mouse_left_click = do_action, close_current
     mouse_middle_click = do_action
     mouse_right_click = close_all
 
@@ -123,5 +123,17 @@
     foreground = "#83a598"
     frame_color = "#a89984"
     timeout = 5
+
+[whatsapp]
+    appname = WhatsApp
+    format = "<span color='#b8bb26' weight='heavy'> %s</span>\n%b"
+    background = "#458588"
+    foreground = "#1d2021"
+    frame_color = "#25d366"
+    timeout = 19
+
+[pomo-skip]
+    appname = pomo
+    skip_display = true
 
 # vim: ft=cfg

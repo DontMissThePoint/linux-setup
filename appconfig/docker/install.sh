@@ -104,10 +104,9 @@ while true; do
 			sudo cp platform-tools/fastboot /usr/lib/android-sdk/platform-tools/ || echo "OK."
 
 		# scrcpy
-		cd /tmp
-		sudo /home/linuxbrew/.linuxbrew/bin/dra \
-			download --install --select 'scrcpy-linux-*tar.gz' \
-			--output /usr/bin Genymobile/scrcpy
+		curl -s https://api.github.com/repos/Genymobile/scrcpy/releases/latest |
+			jq -r '.assets[] | select(.name | test("scrcpy-linux-.*\\.tar\\.gz$")) | .browser_download_url' |
+			wget -qO - -i - | sudo tar -xzvf - --strip-components=1 -C /usr/bin
 
 		# server
 		echo "[scrcpy] Installing server..."
@@ -126,10 +125,8 @@ while true; do
 		# v4l2-ctl --list-devices    # or you may `ls /dev/video*`
 		# scrcpy --video-source=camera --no-audio --camera-facing=front --v4l2-sink=/dev/video0
 
-		# volumes
-		sudo mkdir -p /home/docker
-
 		# kernel
+		sudo mkdir -p /home/docker
 		sudo cp -f "$APP_PATH/redroid.conf" /etc/modules-load.d/
 		sudo cp -f "$APP_PATH/daemon.json" /etc/docker/
 

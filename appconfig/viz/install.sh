@@ -50,31 +50,42 @@ while true; do
         pv "$APP_PATH"/visidatarc >~/.visidatarc
 
         # grid
-        sudo apt purge libreoffice* -qy
+        sudo apt remove --purge libreoffice* -qy ||
         sudo apt install -y zathura mupdf mupdf-tools faketime xsltproc htmldoc pandoc pdf-presenter-console
+
+        toilet Installing jq -t --filter metal -f smmono12
+
+        # jq
+        cd /tmp
+        [ -e jq ] && rm -rf jq
+        git clone https://github.com/jqlang/jq
+        cd jq
+        git submodule update --init # if building from git to get oniguruma
+        autoreconf -i               # if building from git
+        ./configure --with-oniguruma=builtin
+        make clean # if upgrading from a version previously built from source
+        make -j"$(nproc)"
+        make check
+        sudo make install
 
         # craft
         toilet Installing gridcraft -t --filter metal -f smmono12
 
         cd /tmp
-        sudo /home/linuxbrew/.linuxbrew/bin/dra \
-            download --select '*_64.deb' -i storytold/gridcraft
+        curl -s https://api.github.com/repos/storytold/gridcraft/releases/latest |
+        jq -r '.assets[] | select(.name | contains ("_64.deb")) | .browser_download_url' | head -n 1 |
+        xargs -I {} wget {}
 
         # mail
-        toilet mailcraft -t --filter metal -f smmono12
-
-        cd /tmp
-        sudo /home/linuxbrew/.linuxbrew/bin/dra \
-            download --select '*_64.deb' -i UCS-Care-Group/mailcraft
-
-        # pdf
-        # sudo /home/linuxbrew/.linuxbrew/bin/dra \
-            #     download --select '*_64.deb' -i storytold/pdfcraft
+        curl -s https://api.github.com/repos/UCSLabs/mailcraft/releases/latest |
+        jq -r '.assets[] | select(.name | contains ("_64.deb")) | .browser_download_url' | head -n 1 |
+        xargs -I {} wget {}
+        sudo dpkg -i ./*.deb
 
         break
     elif [[ $response =~ ^(n|N)=$ ]]; then
         break
     else
-        echo " What? \"$resp\" is not a correct answer. Try y+Enter."
+        echo " What? \"""$resp\" is not a correct answer. Try y+Enter."
     fi
 done
