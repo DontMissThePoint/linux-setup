@@ -55,7 +55,7 @@ while true; do
             oxker bat ripgrep universal-ctags miller countdown btop csvkit stylelint fx check-jsonschema \
             ag fd dust zig aria2 glow restic croc newsboat gallery-dl \
             rg viddy detox eza delta poetry npm nvm tailspin \
-            pyqt rclone dra 2>/dev/null
+            pyqt rclone 2>/dev/null
 
         # node
         /home/linuxbrew/.linuxbrew/bin/brew upgrade -q node

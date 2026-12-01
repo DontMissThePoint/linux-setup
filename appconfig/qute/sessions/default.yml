@@ -1,12 +1,12 @@
 windows:
 - active: true
   geometry: !!binary |
-    AdnQywADAAAAAAAAAAAAAAAABSQAAALkAAAAAAAAABgAAAUkAAACzAAAAAAABAAABSUAAAAAAAAA
-    AAAABSQAAALk
+    AdnQywADAAAAAAAAAAAAAAAABcgAAANAAAAAAAAAABgAAAUkAAACzAAAAAAABAAABckAAAAAAAAA
+    AAAABcgAAANA
   tabs:
   - history:
     - active: true
-      last_visited: '2026-11-28T21:08:35'
+      last_visited: '2026-12-01T15:01:04'
       pinned: false
       scroll-pos:
         x: 0
@@ -16,7 +16,7 @@ windows:
       zoom: 0.8
   - history:
     - active: true
-      last_visited: '2026-11-28T21:08:34'
+      last_visited: '2026-12-01T15:01:04'
       pinned: false
       scroll-pos:
         x: 0
@@ -27,7 +27,27 @@ windows:
   - active: true
     history:
     - active: true
-      last_visited: '2026-11-28T21:08:36'
+      last_visited: '2026-12-01T15:01:04'
+      pinned: false
+      scroll-pos:
+        x: 0
+        y: 0
+      title: WhatsApp · WhatsApp MCP
+      url: http://127.0.0.1:47821/whatsapp
+      zoom: 0.8
+  - history:
+    - active: true
+      last_visited: '2026-12-01T15:01:04'
+      pinned: false
+      scroll-pos:
+        x: 0
+        y: 0
+      title: Drawnix - 开源白板工具
+      url: http://localhost:6080/
+      zoom: 0.8
+  - history:
+    - active: true
+      last_visited: '2026-12-01T15:01:05'
       pinned: false
       scroll-pos:
         x: 0

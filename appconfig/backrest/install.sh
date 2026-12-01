@@ -7,7 +7,7 @@ trap 'echo "$0: \"${last_command}\" command failed with exit code $?"' ERR
 
 # get the path to this script
 APP_PATH=$(dirname "$0")
-APP_PATH=$( (cd "$APP_PATH" && pwd))
+APP_PATH=$( (cd "$APP_PATH" && pwd) )
 
 unattended=0
 subinstall_params=""
@@ -31,7 +31,13 @@ while true; do
 
     if [[ $response =~ ^(y|Y)=$ ]]; then
 
-        toilet Installing zerobyte -t --filter metal -f smmono12
+        toilet Installing backrest -t --filter metal -f smmono12
+
+        # 127.0.0.1:9898
+        curl -fsSL https://raw.githubusercontent.com/garethgeorge/backrest/main/install.sh | bash -s -- --allow-remote-access
+
+        # uninstall
+        # curl -fsSL https://raw.githubusercontent.com/garethgeorge/backrest/main/install.sh | bash -s -- --uninstall
 
         sudo apt install -y gnupg2 curl apt-transport-https
 
@@ -40,9 +46,9 @@ while true; do
         # syncthing
         if [ ! -e /etc/apt/sources.list.d/syncthing.list ]; then
 
-						curl -fsSL https://syncthing.net/release-key.txt | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/syncthing.gpg
-						echo "deb https://apt.syncthing.net/ syncthing stable" | sudo tee /etc/apt/sources.list.d/syncthing.list
-						sudo apt update
+            curl -fsSL https://syncthing.net/release-key.txt | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/syncthing.gpg
+            echo "deb https://apt.syncthing.net/ syncthing stable" | sudo tee /etc/apt/sources.list.d/syncthing.list
+            sudo apt update
 
         fi
         sudo apt install -y syncthing
@@ -67,18 +73,16 @@ while true; do
             sudo apt install -y shutter nextcloud-desktop
         fi
 
+        # sysd-manager
+        sudo /home/linuxbrew/.linuxbrew/bin/dra \
+            download --select '*_amd64.deb' -i plrigaux/sysd-manager
+
         # Rclone
         /home/linuxbrew/.linuxbrew/bin/rclone config
         # rclone rcd --rc-web-gui
 
         # Gdrive
         /home/linuxbrew/.linuxbrew/bin/pipx install gdown
-
-        # Zerobyte
-        mkdir -p ~/VirtualMachines/Zerobyte-Backup/secrets
-        cp -f "$APP_PATH"/docker-compose.yml ~/VirtualMachines/Zerobyte-Backup
-        cp -f "$APP_PATH"/app_secret.txt ~/VirtualMachines/Zerobyte-Backup/secrets
-
         echo "Done."
 
         break

@@ -107,10 +107,6 @@ while true; do
         sudo systemctl restart earlyoom
         sudo apt remove --purge -y baobab gnome-system-monitor
 
-        # superlight
-        sudo apt remove 'superlight*' ||
-        mint-build -i -t -g https://github.com/xapp-project/superlight.git
-
         # startup
         sudo mkdir -p /etc/X11/xinit/xinitrc.d
 

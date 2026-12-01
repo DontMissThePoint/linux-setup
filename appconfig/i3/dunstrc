@@ -28,7 +28,7 @@
 
     # Defines width in pixels
     # Set to 0 to disable
-    frame_width = 2
+    frame_width = 1
     frame_color = "#333333"
     separator_color = frame
 
@@ -127,9 +127,13 @@
 [whatsapp]
     appname = WhatsApp
     format = "<span color='#b8bb26' weight='heavy'> %s</span>\n%b"
-    background = "#1d2021"
-    foreground = "#ebdbb2"
+    background = "#458588"
+    foreground = "#1d2021"
     frame_color = "#25d366"
-    timeout = 12
-#
+    timeout = 19
+
+[pomo-skip]
+    appname = pomo
+    skip_display = true
+
 # vim: ft=cfg

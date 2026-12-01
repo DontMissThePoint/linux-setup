@@ -72,24 +72,20 @@ while true; do
         toilet Installing gridcraft -t --filter metal -f smmono12
 
         cd /tmp
-        sudo /home/linuxbrew/.linuxbrew/bin/dra \
-            download --select '*_64.deb' -i storytold/gridcraft
+        curl -s https://api.github.com/repos/storytold/gridcraft/releases/latest |
+        jq -r '.assets[] | select(.name | contains ("_64.deb")) | .browser_download_url' | head -n 1 |
+        xargs -I {} wget {}
 
         # mail
-        toilet mailcraft -t --filter metal -f smmono12
-
-        cd /tmp
-        sudo /home/linuxbrew/.linuxbrew/bin/dra \
-            download --select '*_64.deb' -i UCS-Care-Group/mailcraft
-
-        # pdf
-        # sudo /home/linuxbrew/.linuxbrew/bin/dra \
-            #     download --select '*_64.deb' -i storytold/pdfcraft
+        curl -s https://api.github.com/repos/UCSLabs/mailcraft/releases/latest |
+        jq -r '.assets[] | select(.name | contains ("_64.deb")) | .browser_download_url' | head -n 1 |
+        xargs -I {} wget {}
+        sudo dpkg -i ./*.deb
 
         break
     elif [[ $response =~ ^(n|N)=$ ]]; then
         break
     else
-        echo " What? \"$resp\" is not a correct answer. Try y+Enter."
+        echo " What? \"""$resp\" is not a correct answer. Try y+Enter."
     fi
 done

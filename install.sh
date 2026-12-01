@@ -130,8 +130,8 @@ fi
 # 21. Install DOCKER
 ! "$docker" && bash "$APPCONFIG_PATH"/docker/install.sh "$subinstall_params"
 
-# 22. Install ZEROBYTE
-! "$docker" && bash "$APPCONFIG_PATH"/zerobyte/install.sh "$subinstall_params"
+# 22. Install BACKREST
+! "$docker" && bash "$APPCONFIG_PATH"/backrest/install.sh "$subinstall_params"
 
 # 23. Install ADGUARD
 ! "$docker" && bash "$APPCONFIG_PATH"/adguard/install.sh "$subinstall_params"

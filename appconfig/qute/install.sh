@@ -145,6 +145,10 @@ while true; do
         pv "$APP_PATH/librechat.yaml" >librechat.yaml
         pv "$APP_PATH/docker-compose.override.yml" >docker-compose.override.yml
 
+        # api
+        sed -i -e 's/^#*\s*\(OPENROUTER_KEY\).*/\1=user_provided/g' .env
+        sed -i -e 's/^#*\s*\(GEMINI_API_KEY\).*/\1=user_provided/g' .env
+
         # session
         sed -i "s/^\(ADMIN_PANEL_SESSION_SECRET=\).*/\1$(openssl rand -hex 32)/" .env
         sed -i "s/^\(CREDS_KEY=\).*/\1$(openssl rand -hex 32)/" .env
